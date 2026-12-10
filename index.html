@@ -361,7 +361,22 @@ nav .btn{min-height:42px;padding:0 18px}
 .chat header small{color:var(--mute);font-weight:400;display:block}
 .chat header button{margin-left:auto;background:none;border:1px solid var(--dim);color:#c3cbe6;border-radius:8px;min-height:38px;padding:0 12px;cursor:pointer;font:inherit;font-size:14px}
 .chat header button:hover{border-color:var(--neon)}
-.msgs{display:flex;flex-direction:column;gap:10px;min-height:170px}
+.msgs{display:flex;flex-direction:column;gap:10px;min-height:170px;max-height:340px;overflow-y:auto;padding-right:4px}
+.m.typing{display:flex;gap:4px;padding:14px 16px}
+.m.typing i{width:7px;height:7px;border-radius:50%;background:var(--neon);opacity:.4;animation:tp 1s infinite}
+.m.typing i:nth-child(2){animation-delay:.15s}.m.typing i:nth-child(3){animation-delay:.3s}
+@keyframes tp{50%{opacity:1;transform:translateY(-3px)}}
+.cf{display:flex;gap:8px}
+.cf[hidden]{display:none}
+.cf input{flex:1;min-height:46px;border-radius:12px;border:1px solid #2f55ff77;background:#030409;color:var(--ink);font:inherit;font-size:16px;padding:0 14px}
+.cf input:focus{outline:2px solid var(--neon);outline-offset:1px}
+.cf button{width:46px;min-height:46px;border-radius:12px;border:0;background:var(--neon);color:#020616;font-size:18px;cursor:pointer}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.qs a.go{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;font-weight:600;text-decoration:none;font-size:15px}
+.qs a.w{background:#25d366;color:#04210f}
+.qs a.e{background:var(--neon);color:#020616}
+.qs a.go:hover{filter:brightness(1.1)}
+.cnote{width:100%;margin:2px 0 0;font-size:13px;color:var(--mute);overflow-wrap:anywhere}
 .m{max-width:86%;padding:11px 15px;border-radius:14px;font-size:15px}
 .m.a{background:#0e1530;border:1px solid var(--line);align-self:flex-start;border-bottom-left-radius:4px}
 .m.u{background:var(--neon);color:#020616;align-self:flex-end;border-bottom-right-radius:4px;font-weight:500}
@@ -390,9 +405,10 @@ nav .btn{min-height:42px;padding:0 18px}
     <p class="clock">Agora em Cornélio Procópio: <b id="clk">--:--:--</b></p>
    </div>
    <div class="chat" aria-live="polite">
-    <header><span class="av"><img src="img/perfil.jpg" alt="Foto de perfil de Thiago Rocha" width="180" height="180"><i></i></span><span>Thiago Rocha<small>online agora · respostas rápidas</small></span><button type="button" id="rs">Recomeçar</button></header>
+    <header><span class="av"><img src="img/perfil.jpg" alt="Foto de perfil de Thiago Rocha" width="180" height="180"><i></i></span><span>Thiago Rocha<small>online agora · assistente virtual</small></span><button type="button" id="rs">Recomeçar</button></header>
     <div class="msgs" id="msgs"></div>
     <div class="qs" id="qs"></div>
+    <form class="cf" id="cf" hidden autocomplete="off"><label for="ci" class="sr">Sua resposta</label><input id="ci" type="text" maxlength="600"><button type="submit" aria-label="Enviar">➤</button></form>
    </div>
   </div>
  </div>
@@ -538,15 +554,37 @@ const frame=now=>{
 const ro=new ResizeObserver(()=>{size();if(still)frame(0)});ro.observe(fx);
 size();requestAnimationFrame(frame);
 
+const WA='5543991351497',EM='tjd.rocha@gmail.com',EMA='thiagorocha@alunos.utfpr.edu.br';
 const Q={
- "Quero o Assiduus na minha escola":"Que bom! O Assiduus está em fase piloto. Me escreve no e-mail ou no WhatsApp com o nome da escola e o número de alunos que eu te mostro como funciona.",
- "Palestra ou formação":"Faço formações sobre IA generativa na educação, inclusão e uso de tecnologia na gestão escolar. Me conta a data, o público e o formato.",
- "Parceria em pesquisa":"Pesquiso IA e educação inclusiva no PPGECT da UTFPR. Para conversar sobre pesquisa, o melhor caminho é o e-mail acadêmico.",
- "Só quero dar um oi":"Oi! Obrigado por passar aqui. Me chama no LinkedIn para a gente manter contato."
+ "Quero o Assiduus na minha escola":{r:"Que bom! O Assiduus está em fase piloto e ajuda a escola a acompanhar faltas e fazer busca ativa.",ask:"Qual é a escola, a cidade e mais ou menos quantos alunos ela tem?",ph:"Ex.: Colégio X, Londrina, 300 alunos",assunto:"Assiduus na minha escola"},
+ "Palestra ou formação":{r:"Faço formações sobre IA generativa na educação, inclusão e uso de tecnologia na gestão escolar.",ask:"Me conta a data, o público e o formato (presencial ou online).",ph:"Ex.: março, 40 professores, presencial",assunto:"Palestra ou formação"},
+ "Parceria em pesquisa":{r:"Pesquiso IA e educação inclusiva no PPGECT da UTFPR.",ask:"Qual é a sua instituição e a ideia de parceria?",ph:"Ex.: UEL, projeto sobre IA na formação docente",assunto:"Parceria em pesquisa",email:EMA},
+ "Desenvolvimento de sistema":{r:"Desenvolvo sistemas web para escolas e instituições, com Firebase e Netlify.",ask:"O que você precisa que o sistema faça?",ph:"Ex.: controle de empréstimo de livros",assunto:"Desenvolvimento de sistema"},
+ "Outro assunto":{r:"Claro, fica à vontade.",ask:"Sobre o que você quer conversar?",ph:"Escreva sua mensagem",assunto:"Contato pelo portfólio"}
 };
-const M=document.getElementById('msgs'),QS=document.getElementById('qs');
-const add=(t,c)=>{const d=document.createElement('div');d.className='m '+c;d.textContent=t;M.appendChild(d)};
-const start=()=>{M.innerHTML='';add('Oi! Como posso te ajudar?','a');QS.innerHTML='';Object.keys(Q).forEach(k=>{const b=document.createElement('button');b.type='button';b.textContent=k;b.onclick=()=>{add(k,'u');setTimeout(()=>add(Q[k],'a'),350);b.remove()};QS.appendChild(b)})};
+const M=document.getElementById('msgs'),QS=document.getElementById('qs'),F=document.getElementById('cf'),IN=document.getElementById('ci');
+let st={};
+const scroll=()=>{M.scrollTop=M.scrollHeight};
+const add=(t,c)=>{const d=document.createElement('div');d.className='m '+c;d.textContent=t;M.appendChild(d);scroll();return d};
+const bot=(t,cb)=>{const d=add('','a typing');d.innerHTML='<i></i><i></i><i></i>';setTimeout(()=>{d.classList.remove('typing');d.textContent=t;scroll();cb&&cb()},650)};
+const ask=(ph)=>{F.hidden=false;IN.value='';IN.placeholder=ph;IN.focus({preventScroll:true})};
+const send=()=>{
+ const q=Q[st.k],txt=`Olá, Thiago! Aqui é ${st.nome}.\nAssunto: ${q.assunto}\n\n${st.msg}\n\n(Enviado pelo seu portfólio)`;
+ const wa=`https://wa.me/${WA}?text=${encodeURIComponent(txt)}`,to=q.email||EM;
+ const ml=`mailto:${to}?subject=${encodeURIComponent(q.assunto+' – '+st.nome)}&body=${encodeURIComponent(txt)}`;
+ QS.innerHTML='';
+ const mk=(h,l,c)=>{const x=document.createElement('a');x.href=h;x.textContent=l;x.className='go '+c;x.target='_blank';x.rel='noopener';QS.appendChild(x)};
+ mk(wa,'Enviar pelo WhatsApp','w');mk(ml,'Enviar por e-mail','e');
+ const n=document.createElement('p');n.className='cnote';n.textContent='Se o e-mail não abrir, escreva para '+to;QS.appendChild(n);
+};
+F.addEventListener('submit',e=>{e.preventDefault();const v=IN.value.trim();if(!v)return;add(v,'u');F.hidden=true;
+ const q=Q[st.k];
+ if(st.step==='nome'){st.nome=v;st.step='msg';bot(`Prazer, ${v}! ${q.ask}`,()=>ask(q.ph))}
+ else if(st.step==='msg'){st.msg=v;st.step='fim';bot('Perfeito, anotei tudo. Por onde você prefere mandar? A mensagem já vai pronta, é só enviar.',send)}
+});
+const start=()=>{M.innerHTML='';QS.innerHTML='';F.hidden=true;st={};
+ add('Oi! Sou o assistente do Thiago. Sobre o que você quer conversar?','a');
+ Object.keys(Q).forEach(k=>{const b=document.createElement('button');b.type='button';b.textContent=k;b.onclick=()=>{st={k,step:'nome'};QS.innerHTML='';add(k,'u');bot(Q[k].r,()=>bot('Antes, qual é o seu nome?',()=>ask('Seu nome')))};QS.appendChild(b)})};
 start();document.getElementById('rs').onclick=start;
 
 const cp=document.getElementById('cp');
