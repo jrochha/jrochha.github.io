@@ -55,8 +55,8 @@ nav .btn{min-height:42px;padding:0 18px}
   <ul>
    <li><a href="#sobre">Sobre</a></li>
    <li><a href="#projetos">Projetos</a></li>
-   <li><a href="#leituras">Leituras</a></li>
    <li><a href="#formacao">Formação</a></li>
+   <li><a href="#leituras">Leituras</a></li>
    <li><a href="#contato">Contato</a></li>
   </ul>
   <a class="btn b1" href="#contato">Fale comigo</a>
@@ -83,17 +83,17 @@ nav .btn{min-height:42px;padding:0 18px}
 .pin{position:absolute;left:0;top:0;width:62px;height:62px;margin:-31px 0 0 -31px;padding:0;border-radius:50%;overflow:hidden;border:2px solid var(--neon);background:#000;box-shadow:0 0 16px #2f55ffcc;cursor:pointer;will-change:transform,opacity}
 .pin img{width:100%;height:100%;object-fit:cover;display:block}
 .pin:hover,.pin.sel{border-color:#fff;box-shadow:0 0 22px #6fe3ff}
-.card{position:absolute;left:0;top:0;width:clamp(170px,40%,220px);aspect-ratio:4/5;margin:0;border-radius:18px;overflow:hidden;border:1px solid #6fe3ff;box-shadow:0 0 0 6px #2f55ff22,0 0 50px -6px #2f55ffcc;background:#080c18;opacity:0;transform:translate(-50%,-50%) scale(.8);transition:opacity .35s,transform .35s;pointer-events:none;z-index:50;cursor:pointer}
-.vis.stop .card{opacity:1;transform:translate(-50%,-50%) scale(1);pointer-events:auto}
-.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .45s}
-.card .bk{opacity:0}
-.card:hover .bk,.card.flip .bk{opacity:1}
-.card::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,#030409e6,transparent 40%);pointer-events:none}
-.card figcaption{position:absolute;left:14px;right:14px;bottom:12px;z-index:2;display:flex;justify-content:space-between;gap:8px;font-size:13px;color:#d3daf2}
-.card figcaption b{color:var(--neon);font-weight:600}
+.pcard{position:absolute;left:0;top:0;width:clamp(170px,40%,220px);aspect-ratio:4/5;margin:0;border-radius:18px;overflow:hidden;border:1px solid #6fe3ff;box-shadow:0 0 0 6px #2f55ff22,0 0 50px -6px #2f55ffcc;background:#080c18;opacity:0;transform:translate(-50%,-50%) scale(.8);transition:opacity .35s,transform .35s;pointer-events:none;z-index:50;cursor:pointer}
+.vis.stop .pcard{opacity:1;transform:translate(-50%,-50%) scale(1);pointer-events:auto}
+.pcard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .45s}
+.pcard .bk{opacity:0}
+.pcard:hover .bk,.pcard.flip .bk{opacity:1}
+.pcard::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,#030409e6,transparent 40%);pointer-events:none}
+.pcard figcaption{position:absolute;left:14px;right:14px;bottom:12px;z-index:2;display:flex;justify-content:space-between;gap:8px;font-size:13px;color:#d3daf2}
+.pcard figcaption b{color:var(--neon);font-weight:600}
 .hint{position:absolute;left:50%;bottom:2%;transform:translateX(-50%);font-size:14px;color:#a6b1d6;white-space:nowrap;border:1px solid #2f55ff55;border-radius:999px;padding:5px 14px;background:#030409cc;transition:opacity .3s}
 .vis.stop .hint{opacity:0}
-@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr);min-height:0;gap:24px}.vis{grid-row:1;height:400px}.pin{width:50px;height:50px;margin:-25px 0 0 -25px}.card{width:160px}}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr);min-height:0;gap:24px}.vis{grid-row:1;height:400px}.pin{width:50px;height:50px;margin:-25px 0 0 -25px}.pcard{width:160px}}
 @media(max-width:520px){.stats{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:18px}}
 .ticker{border-bottom:1px solid var(--line);overflow:hidden;background:var(--bg2);padding:16px 0}
 .ticker div{display:flex;gap:40px;width:max-content;animation:tk 38s linear infinite}
@@ -113,7 +113,7 @@ nav .btn{min-height:42px;padding:0 18px}
     <a class="btn b2" href="http://lattes.cnpq.br/9830081574736669">Currículo Lattes ↗</a>
    </div>
    <div class="stats" aria-label="Destaques">
-    <div><b>15+</b><span>anos em sala de aula</span></div>
+    <div><b>15+</b><span>anos na educação pública</span></div>
     <div><b>4</b><span>graduações e mestrado</span></div>
     <div><b>3</b><span>sistemas em uso na escola</span></div>
     <div><b>1</b><span>SaaS em piloto</span></div>
@@ -126,7 +126,7 @@ nav .btn{min-height:42px;padding:0 18px}
   <button class="pin" type="button" data-i="3" aria-label="Ver a foto de viagem"><img src="img/viagem.jpg" alt=""></button>
   <button class="pin" type="button" data-i="4" aria-label="Ver a foto em evento"><img src="img/evento.jpg" alt=""></button>
   <button class="pin" type="button" data-i="5" aria-label="Ver o cartaz do Dia Nacional da Ciência"><img src="img/ciencia.jpg" alt=""></button>
-  <figure class="card" id="card">
+  <figure class="pcard" id="card">
    <img class="fr" id="cfr" src="img/avatar.jpg" alt="Thiago Rocha desenhado como personagem de desenho animado" width="720" height="900">
    <img class="bk" id="cbk" src="img/retrato.jpg" alt="Thiago Rocha de camiseta preta e braços cruzados" width="720" height="900">
    <figcaption><b>@jrochha</b><span>passe o mouse</span></figcaption>
@@ -201,6 +201,7 @@ nav .btn{min-height:42px;padding:0 18px}
 .card .art svg{width:100%;height:100%;display:block}
 .card .in{padding:22px;display:flex;flex-direction:column;gap:10px;flex:1}
 .card p{margin:0;color:var(--mute);font-size:15px}
+.card .lb{display:block;color:var(--ink);font-size:13px;font-weight:600;margin-bottom:2px}
 .st{align-self:flex-start;font-size:13px;font-weight:600;color:var(--neon);border:1px solid #2f55ff44;border-radius:999px;padding:2px 10px}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:8px}
 .tags span{font-size:13px;color:#a6b1d6;background:#ffffff08;border-radius:6px;padding:3px 9px}
@@ -232,6 +233,42 @@ nav .btn{min-height:42px;padding:0 18px}
    <li><b>Oficina de golpes na internet</b><span>Projeto de tecnologia e educação financeira sobre golpes e fraudes digitais, preparado com os alunos.</span></li>
    <li><b>Publicações e pesquisa</b><span>Artigo sobre IA generativa na educação inclusiva (I Simpósio de Educação Tecnológica, UTFPR, 2026), revisão de escopo sobre governança da IA na pesquisa (em elaboração) e avaliador de artigos no mesmo simpósio.</span></li>
   </ul>
+ </div>
+</section>
+
+<style>
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.deg{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:2px 18px;align-items:baseline;transition:border-color .25s}
+.deg:hover{border-color:#2f55ff66}
+.deg time{font:700 18px "Space Grotesk",sans-serif;color:var(--neon);white-space:nowrap;grid-row:span 2}
+.deg b{font-size:17px}
+.deg span{color:var(--mute);font-size:15px}
+.deg.hl{border-color:#2f55ff66;background:linear-gradient(135deg,#101a5c,#080c18 60%)}
+@media(max-width:720px){.form{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="formacao" class="band">
+ <div class="wrap">
+  <h2>Sempre aprendendo.</h2>
+  <p class="intro">Ciências humanas na base, tecnologia na prática.</p>
+  <div class="form">
+   <div class="deg hl"><time>Atual</time><b>Doutorado em Ensino de Ciência e Tecnologia</b><span>UTFPR, Ponta Grossa. Linha: IA generativa na educação inclusiva</span></div>
+   <div class="deg hl"><time>Tec.</time><b>Tecnólogo em Análise e Desenvolvimento de Sistemas</b><span>UniFATECIE</span></div>
+   <div class="deg"><time>2018</time><b>Mestrado em Ciências Sociais</b><span>Universidade Estadual de Londrina (UEL)</span></div>
+   <div class="deg"><time>2020</time><b>Licenciatura em Pedagogia</b><span>Centro Universitário FACVEST</span></div>
+   <div class="deg"><time>2013</time><b>Licenciatura em Ciências Sociais</b><span>UNIMES</span></div>
+   <div class="deg"><time>2006</time><b>Licenciatura em História</b><span>Universidade Estadual do Norte do Paraná (UENP)</span></div>
+  </div>
+  <p class="sub" style="margin-top:48px">Especializações e cursos</p>
+  <div class="form">
+   <div class="deg"><time>Esp.</time><b>Educação Especial Inclusiva</b><span>UNINA</span></div>
+   <div class="deg"><time>Esp.</time><b>Educação do Campo</b><span>UFPR</span></div>
+   <div class="deg"><time>Esp.</time><b>Metodologia do Ensino de Filosofia e Sociologia</b><span>UNINA</span></div>
+   <div class="deg"><time>Intl.</time><b>Enhancing Teaching Practices for the 21st Century Classroom</b><span>Greystone College, Toronto, Canadá</span></div>
+   <div class="deg"><time>Curso</time><b>Robótica: teoria e prática, sensores e componentes</b><span>SEED/PR</span></div>
+   <div class="deg"><time>Curso</time><b>Games e Programação</b><span>Alura</span></div>
+   <div class="deg"><time>2020</time><b>Gestão Escolar e Políticas Educacionais do PR</b><span>NUTEAD/UEPG</span></div>
+   <div class="deg"><time>2023</time><b>Inglês Intermediário</b><span>English Central</span></div>
+  </div>
  </div>
 </section>
 
@@ -300,42 +337,6 @@ nav .btn{min-height:42px;padding:0 18px}
     <a class="btn b2" href="https://open.spotify.com/show/6WRTzGhq3uFxMrxHrHh1lo">Ouvir o podcast ↗</a>
    </div>
    <div id="sp2" class="sp" hidden></div>
-  </div>
- </div>
-</section>
-
-<style>
-.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.deg{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:2px 18px;align-items:baseline;transition:border-color .25s}
-.deg:hover{border-color:#2f55ff66}
-.deg time{font:700 18px "Space Grotesk",sans-serif;color:var(--neon);white-space:nowrap;grid-row:span 2}
-.deg b{font-size:17px}
-.deg span{color:var(--mute);font-size:15px}
-.deg.hl{border-color:#2f55ff66;background:linear-gradient(135deg,#101a5c,#080c18 60%)}
-@media(max-width:720px){.form{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section id="formacao" class="band">
- <div class="wrap">
-  <h2>Sempre aprendendo.</h2>
-  <p class="intro">Ciências humanas na base, tecnologia na prática.</p>
-  <div class="form">
-   <div class="deg hl"><time>Atual</time><b>Doutorado em Ensino de Ciência e Tecnologia</b><span>UTFPR, Ponta Grossa. Linha: IA generativa na educação inclusiva</span></div>
-   <div class="deg hl"><time>Tec.</time><b>Tecnólogo em Análise e Desenvolvimento de Sistemas</b><span>UniFATECIE</span></div>
-   <div class="deg"><time>2018</time><b>Mestrado em Ciências Sociais</b><span>Universidade Estadual de Londrina (UEL)</span></div>
-   <div class="deg"><time>2020</time><b>Licenciatura em Pedagogia</b><span>Centro Universitário FACVEST</span></div>
-   <div class="deg"><time>2013</time><b>Licenciatura em Ciências Sociais</b><span>UNIMES</span></div>
-   <div class="deg"><time>2006</time><b>Licenciatura em História</b><span>Universidade Estadual do Norte do Paraná (UENP)</span></div>
-  </div>
-  <p class="sub" style="margin-top:48px">Especializações e cursos</p>
-  <div class="form">
-   <div class="deg"><time>Esp.</time><b>Educação Especial Inclusiva</b><span>UNINA</span></div>
-   <div class="deg"><time>Esp.</time><b>Educação do Campo</b><span>UFPR</span></div>
-   <div class="deg"><time>Esp.</time><b>Metodologia do Ensino de Filosofia e Sociologia</b><span>UNINA</span></div>
-   <div class="deg"><time>Intl.</time><b>Enhancing Teaching Practices for the 21st Century Classroom</b><span>Greystone College, Toronto, Canadá</span></div>
-   <div class="deg"><time>Curso</time><b>Robótica: teoria e prática, sensores e componentes</b><span>SEED/PR</span></div>
-   <div class="deg"><time>Curso</time><b>Games e Programação</b><span>Alura</span></div>
-   <div class="deg"><time>2020</time><b>Gestão Escolar e Políticas Educacionais do PR</b><span>NUTEAD/UEPG</span></div>
-   <div class="deg"><time>2023</time><b>Inglês Intermediário</b><span>English Central</span></div>
   </div>
  </div>
 </section>
@@ -462,12 +463,12 @@ if(/github\.io$|netlify\.app$/.test(location.hostname)){
 document.getElementById('bars').innerHTML=[...Array(14)].map((_,i)=>`<i style="animation-delay:${(i*.13)%1}s;animation-duration:${.6+(i%4)*.18}s"></i>`).join('');
 
 const P=[
- {t:"Senhores da Gleba",s:"Jogo",d:"Jogo de tabuleiro medieval multiplayer online, feito em um único arquivo HTML com Firebase, para ensinar feudalismo de um jeito que a turma joga junto.",tags:["Game","Multiplayer","História"],k:0},
- {t:"Assiduus",s:"Piloto",d:"Plataforma para escolas acompanharem faltas e fazerem busca ativa. Cada escola tem login próprio e acesso isolado aos seus dados.",tags:["Firebase","Multi-tenant","SaaS"],u:"https://assiduus-app.netlify.app",l:"Conhecer o Assiduus",k:1},
- {t:"Sistemas da gestão escolar",s:"Em uso",d:"Controle de faltas com alertas automáticos de risco de evasão, usado todo dia por uma equipe de 8 pessoas, além de simulado online com login por aluno e assinatura digital de atas.",tags:["Firebase","Netlify","Gestão"],k:2},
- {t:"Prancha de Comunicação Capacitiva",s:"Tecnologia assistiva",d:"Recurso para educação inclusiva: quatro teclas de toque construídas sem módulo comercial exibem frases num display OLED.",tags:["Arduino","Sensor capacitivo","Inclusão"],u:"https://github.com/jrochha/prancha-comunicacao-capacitiva",l:"Ver no GitHub",k:3},
- {t:"Estação meteorológica IoT",s:"IoT",d:"ESP8266 com sensor DHT11 e display OLED, driver SSD1306 próprio e publicação dos dados via MQTT no HiveMQ.",tags:["ESP8266","MQTT","OLED"],u:"https://github.com/jrochha",l:"Ver no GitHub",k:4},
- {t:"SmartFarm",s:"Feira de ciências",d:"Maquete de irrigação inteligente feita com os estudantes: Arduino Uno, sensor de umidade do solo, relé e bomba, integrando DHT11, LDR, infravermelho e OLED.",tags:["Arduino Uno","Sensores","Maker"],u:"https://github.com/jrochha",l:"Ver no GitHub",k:5}
+ {t:"Assiduus",s:"Piloto em uma escola",pr:"Escolas controlam faltas em planilhas e demoram a perceber quando um aluno está em risco de evasão.",fz:"Uma plataforma em que cada escola tem login próprio e dados isolados, com registro de faltas e acompanhamento da busca ativa.",tags:["Firebase Auth","Firestore","Netlify","SaaS"],u:"https://assiduus-app.netlify.app",l:"Ver a plataforma",k:1},
+ {t:"Sistemas da gestão escolar",s:"Em uso diário",pr:"Faltas, simulados e atas dependiam de papel e de trabalho manual da secretaria e da equipe pedagógica.",fz:"Controle de faltas com alertas de risco de evasão (usado por 8 pessoas), simulado online com login por aluno e assinatura digital de atas.",tags:["JavaScript","Firebase","Netlify"],k:2},
+ {t:"Prancha de Comunicação Capacitiva",s:"Tecnologia assistiva",pr:"Pranchas de comunicação comerciais são caras e difíceis de adaptar para cada estudante.",fz:"Quatro teclas de toque feitas sem módulo comercial, que exibem frases num display OLED para apoiar a comunicação.",tags:["Arduino","Sensor capacitivo","OLED"],u:"https://github.com/jrochha/prancha-comunicacao-capacitiva",l:"Ver o código",k:3},
+ {t:"SmartFarm",s:"Feira de ciências",pr:"Mostrar aos estudantes, na prática, como sensores e automação economizam água no campo.",fz:"Maquete de irrigação montada com a turma: a bomba liga sozinha conforme a umidade do solo, com leituras de clima e luz no display.",tags:["Arduino Uno","Umidade do solo","Relé","DHT11"],k:5},
+ {t:"Estação meteorológica IoT",s:"IoT",pr:"Coletar dados de clima locais e enviá-los pela internet com componentes baratos.",fz:"Estação com ESP8266 e DHT11, driver próprio para o display OLED e envio das leituras por MQTT.",tags:["ESP8266","MQTT (HiveMQ)","OLED"],k:4},
+ {t:"Senhores da Gleba",s:"Jogo educativo",pr:"O feudalismo costuma ser ensinado de forma abstrata, longe da experiência dos alunos.",fz:"Um jogo de tabuleiro medieval online em que a turma joga junto e vive as relações entre senhores e servos.",tags:["HTML","Firebase","Multiplayer"],k:0}
 ];
 const N="#6fe3ff",G="#9ff0ff",D="#22307a";
 const glow=`<defs><filter id="gl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>`;
@@ -484,7 +485,7 @@ const art=k=>{
  ];
  return `<svg viewBox="0 0 320 170" preserveAspectRatio="xMidYMid meet">${glow}${grid}${a[k]}</svg>`;
 };
-document.getElementById('cards').innerHTML=P.map(p=>`<article class="card"><div class="art">${art(p.k)}</div><div class="in"><span class="st">${p.s}</span><h3>${p.t}</h3><p>${p.d}</p>${p.u?`<a class="go" href="${p.u}">${p.l} ↗</a>`:''}<div class="tags">${p.tags.map(t=>`<span>${t}</span>`).join('')}</div></div></article>`).join('');
+document.getElementById('cards').innerHTML=P.map(p=>`<article class="card"><div class="art">${art(p.k)}</div><div class="in"><span class="st">${p.s}</span><h3>${p.t}</h3><p><b class="lb">Problema</b>${p.pr}</p><p><b class="lb">O que fiz</b>${p.fz}</p>${p.u?`<a class="go" href="${p.u}">${p.l} ↗</a>`:''}<div class="tags">${p.tags.map(t=>`<span>${t}</span>`).join('')}</div></div></article>`).join('');
 
 /* hero canvas */
 const cv=document.getElementById('cv'),ctx=cv.getContext('2d'),fx=cv.parentElement;
@@ -506,7 +507,7 @@ const pick=i=>{const b=i===1?0:1;cfr.src=IM[i][0];cfr.alt=IM[i][1];cbk.src=IM[b]
 const stop=v=>{paused=v;vis.classList.toggle('stop',v)};
 vis.addEventListener('mouseenter',()=>stop(true));
 vis.addEventListener('mouseleave',()=>{stop(false);pick(0)});
-vis.addEventListener('click',e=>{const p=e.target.closest('.pin');if(p){stop(true);pick(+p.dataset.i);return}if(e.target.closest('.card')){card.classList.toggle('flip');return}if(matchMedia('(hover:none)').matches)stop(!paused)});
+vis.addEventListener('click',e=>{const p=e.target.closest('.pin');if(p){stop(true);pick(+p.dataset.i);return}if(e.target.closest('.pcard')){card.classList.toggle('flip');return}if(matchMedia('(hover:none)').matches)stop(!paused)});
 pins.forEach(p=>p.addEventListener('mouseenter',()=>pick(+p.dataset.i)));
 pins.forEach(p=>p.addEventListener('focus',()=>{stop(true);pick(+p.dataset.i)}));
 pick(0);
