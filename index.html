@@ -395,7 +395,7 @@ nav .btn{min-height:42px;padding:0 18px}
   <p class="intro">Quer levar um sistema para a sua escola, convidar para uma formação ou trocar ideias sobre IA na educação? Me chama.</p>
   <div class="ct">
    <div>
-    <p class="hey">O jeito mais rápido de falar comigo é pelo chat ao lado: escolha o assunto, deixe sua mensagem e eu respondo pelo contato que você informar. Também estou nestes canais:</p>
+    <p class="hey">O jeito mais rápido de falar comigo é pelo chat ao lado: o assistente virtual responde dúvidas sobre o meu trabalho e me passa o seu recado. Eu respondo pelo contato que você informar. Também estou nestes canais:</p>
     <div class="links">
      <a href="https://www.linkedin.com/in/thiago-rocha-14a917125"><b>LinkedIn</b><small>thiago-rocha-14a917125</small></a>
      <a href="https://github.com/jrochha"><b>GitHub</b><small>github.com/jrochha</small></a>
@@ -650,15 +650,40 @@ const send=async()=>{
   else throw 0;
  }catch(e){d.remove();bot('Não consegui enviar agora. Tente de novo ou fale direto com o Thiago pelo WhatsApp:',()=>{const b=document.createElement('button');b.type='button';b.textContent='Tentar de novo';b.onclick=()=>{QS.innerHTML='';send()};QS.appendChild(b);waBtn()})}
 };
-F.addEventListener('submit',e=>{e.preventDefault();const v=IN.value.trim();if(!v)return;add(v,'u');F.hidden=true;
+/* Assistente com IA (função no Netlify). Se ela falhar, o chat volta ao roteiro fixo. */
+const API='https://thiago-chat-api.netlify.app/api/chat';
+let hist=[];
+const transcript=()=>hist.slice(-12).map(m=>(m.role==='user'?'Visitante: ':'Assistente: ')+m.content).join('\n');
+const topic=k=>{st={k,step:'nome'};bot(Q[k].r,()=>bot('Antes, qual é o seu nome?',()=>ask('Seu nome')))};
+const fallback=text=>{if(Q[text]){topic(text);return}
+ st={k:'Outro assunto',step:'nome',msg:text};bot('Vou passar sua mensagem para o Thiago. Qual é o seu nome?',()=>ask('Seu nome'))};
+const askAI=async text=>{
+ hist.push({role:'user',content:text});
+ const d=add('','a typing');d.innerHTML='<i></i><i></i><i></i>';
+ try{
+  const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),25000);
+  const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:hist.slice(-12)}),signal:ctl.signal});
+  clearTimeout(to);if(!r.ok)throw 0;
+  const j=await r.json();if(!j.reply)throw 0;
+  d.classList.remove('typing');d.textContent=j.reply;scroll();hist.push({role:'assistant',content:j.reply});
+  const nUser=hist.filter(m=>m.role==='user').length;
+  if(j.handoff||nUser>=10){st={k:'Outro assunto',step:'nome',msg:transcript()};setTimeout(()=>bot('Para eu passar o recado ao Thiago, qual é o seu nome?',()=>ask('Seu nome')),400)}
+  else ask('Escreva sua pergunta');
+ }catch(e){d.remove();hist.pop();fallback(text)}
+};
+F.addEventListener('submit',e=>{e.preventDefault();const v=IN.value.trim();if(!v)return;add(v,'u');F.hidden=true;QS.innerHTML='';
  const q=Q[st.k];
- if(st.step==='nome'){st.nome=v;st.step='msg';bot(`Prazer, ${v}! ${q.ask}`,()=>ask(q.ph))}
+ if(!st.step){askAI(v);return}
+ if(st.step==='nome'){st.nome=v;
+  if(st.msg){st.step='ct';bot(`Prazer, ${v}! Por onde o Thiago pode te responder? Deixe seu e-mail ou WhatsApp.`,()=>ask('Seu e-mail ou WhatsApp com DDD'))}
+  else{st.step='msg';bot(`Prazer, ${v}! ${q.ask}`,()=>ask(q.ph))}}
  else if(st.step==='msg'){st.msg=v;st.step='ct';bot('Anotado! Por onde o Thiago pode te responder? Deixe seu e-mail ou WhatsApp.',()=>ask('Seu e-mail ou WhatsApp com DDD'))}
  else if(st.step==='ct'){st.ct=v;st.step='fim';send()}
 });
-const start=()=>{M.innerHTML='';QS.innerHTML='';F.hidden=true;st={};
- add('Oi! Sou o assistente do Thiago. Sobre o que você quer conversar?','a');
- Object.keys(Q).forEach(k=>{const b=document.createElement('button');b.type='button';b.textContent=k;b.onclick=()=>{st={k,step:'nome'};QS.innerHTML='';add(k,'u');bot(Q[k].r,()=>bot('Antes, qual é o seu nome?',()=>ask('Seu nome')))};QS.appendChild(b)})};
+const start=()=>{M.innerHTML='';QS.innerHTML='';F.hidden=true;st={};hist=[];
+ add('Oi! Sou o assistente virtual do Thiago. Pode me perguntar o que quiser sobre o trabalho dele, ou escolher um assunto:','a');
+ Object.keys(Q).forEach(k=>{const b=document.createElement('button');b.type='button';b.textContent=k;b.onclick=()=>{QS.innerHTML='';F.hidden=true;add(k,'u');askAI(k)};QS.appendChild(b)});
+ ask('Escreva sua pergunta')};
 start();document.getElementById('rs').onclick=start;
 
 
