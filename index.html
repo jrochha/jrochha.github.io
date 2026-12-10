@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Thiago Rocha portfólio</title>
-<meta name="claude:search" content="Portfólio pessoal de um educador e desenvolvedor de sistemas, com apresentação, trajetória, projetos de software e robótica, formação acadêmica e contato. Visual digital escuro em preto com azul neon, uma esfera em wireframe girando com fotos em miniatura presas a ela, que para ao passar o mouse e mostra a foto ampliada, sobre uma grade de circuitos e linhas de laser no topo. Inclui uma estante de livros recomendados com filtros e uma seção de música com um disco de vinil girando. Parecido com um site de portfólio de desenvolvedor ou um template de apresentação sobre inteligência artificial.">
+<meta name="claude:search" content="Portfólio pessoal de um educador e desenvolvedor de sistemas, com apresentação, trajetória, projetos de software e robótica, formação acadêmica e contato. Visual digital escuro em preto com azul neon, código sendo digitado ao fundo, uma esfera em wireframe girando com fotos em miniatura presas a ela, que para ao passar o mouse e mostra a foto ampliada, sobre uma grade de circuitos e linhas de laser no topo. Inclui uma estante de livros recomendados com filtros e uma seção de música com um disco de vinil girando. Parecido com um site de portfólio de desenvolvedor ou um template de apresentação sobre inteligência artificial.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -512,6 +512,66 @@ pins.forEach(p=>p.addEventListener('mouseenter',()=>pick(+p.dataset.i)));
 pins.forEach(p=>p.addEventListener('focus',()=>{stop(true);pick(+p.dataset.i)}));
 pick(0);
 if(matchMedia('(hover:none)').matches){vis.querySelector('.hint').textContent='Toque no globo';card.querySelector('figcaption span').textContent='toque na foto'}
+const CODE=`#include <Servo.h>
+// ponte contra enchentes
+const int SENSOR = 4, BUZZER = 8;
+Servo ponte;
+
+void setup() {
+  pinMode(SENSOR, INPUT);
+  ponte.attach(5);
+}
+
+void loop() {
+  int agua = digitalRead(SENSOR);
+  if (agua == 0) {          // nível de alerta
+    ponte.write(180);
+    tone(BUZZER, 1000, 1000);
+  } else {
+    ponte.write(0);
+  }
+}
+
+// casa automatizada
+const int RAIN_THRESHOLD_WET = 650;
+const unsigned long FADE_INTERVAL = 15;
+bool roofClosed = false;
+
+void atualizaTelhado(int chuva) {
+  if (chuva < RAIN_THRESHOLD_WET && !roofClosed) {
+    targetServoAngle = SERVO_CLOSE_ANGLE;
+    roofClosed = true;
+  }
+}
+
+// assiduus: busca ativa
+const alunos = await getDocs(faltas);
+alunos.forEach(a => {
+  if (a.faltas >= 5) alertar(a.nome);
+});`.split('\n');
+const KW=/\b(void|int|const|bool|if|else|unsigned|long|return|await|true|false|#include)\b/;
+const TY={kw:'rgba(111,227,255,.95)',cm:'rgba(120,135,190,.75)',nm:'rgba(255,200,120,.85)',st:'rgba(170,240,200,.85)',tx:'rgba(175,190,255,.8)'};
+const tok=l=>{const out=[];const ci=l.indexOf('//');let code=ci>=0?l.slice(0,ci):l,cm=ci>=0?l.slice(ci):'';
+ code.split(/(\b\w+\b|<[^>]+>|\s+|[^\w\s])/).filter(Boolean).forEach(w=>{let c=TY.tx;if(KW.test(w)&&w.match(KW)[0]===w)c=TY.kw;else if(/^\d+$/.test(w))c=TY.nm;else if(/^<.*>$/.test(w))c=TY.st;out.push([w,c])});
+ if(cm)out.push([cm,TY.cm]);return out};
+const CT=CODE.map(tok);
+let cLine=0,cChar=0,cAcc=0,shown=[];
+const typeCode=dt=>{cAcc+=dt*38;while(cAcc>=1){cAcc--;const L=CODE[cLine];if(cChar<L.length)cChar++;else{shown.push(cLine);cLine=(cLine+1)%CODE.length;cChar=0;cAcc-=4;if(shown.length>60)shown.shift()}}};
+const drawCode=(cx,cy,R,narrow)=>{
+ const fs=narrow?11:13,lh=fs*1.55;ctx.font=`${fs}px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace`;ctx.textBaseline='alphabetic';
+ const x0=narrow?14:Math.max(W*.5,cx-R*1.75),y1=narrow?Math.min(H,cy+R*1.5):H*.9,y0=narrow?8:H*.08;
+ const rows=Math.floor((y1-y0)/lh)-1;
+ const lines=still?CODE.slice(0,rows).map((_,i)=>[i,CODE[i].length]):[...shown.slice(-(rows-1)).map(i=>[i,CODE[i].length]),[cLine,cChar]];
+ ctx.save();ctx.globalAlpha=.72;
+ lines.forEach(([li,n],r)=>{const y=y0+(r+1)*lh;let x=x0;
+  ctx.fillStyle='rgba(80,100,180,.45)';ctx.fillText(String(li+1).padStart(2,' '),x,y);x+=fs*2.4;
+  let left=n;for(const [w,c] of CT[li]){if(left<=0)break;const part=w.slice(0,left);left-=w.length;ctx.fillStyle=c;ctx.fillText(part,x,y);x+=ctx.measureText(part).width}
+  if(r===lines.length-1&&!still&&(performance.now()/500|0)%2){ctx.fillStyle='rgba(111,227,255,.9)';ctx.fillRect(x+1,y-fs+2,fs*.55,fs)}});
+ ctx.restore();
+ /* fade edges */
+ const g1=ctx.createLinearGradient(0,y0,0,y0+lh*4);g1.addColorStop(0,'rgba(3,4,9,1)');g1.addColorStop(1,'rgba(3,4,9,0)');ctx.fillStyle=g1;ctx.fillRect(x0-10,y0-2,W,lh*4);
+ const g2=ctx.createLinearGradient(0,y1-lh*3,0,y1);g2.addColorStop(0,'rgba(3,4,9,0)');g2.addColorStop(1,'rgba(3,4,9,1)');ctx.fillStyle=g2;ctx.fillRect(x0-10,y1-lh*3,W,lh*3+2);
+};
 const frame=now=>{
  const t=still?2:(now-t0)/1000;
  ctx.clearRect(0,0,W,H);
@@ -523,6 +583,9 @@ const frame=now=>{
  for(let i=-14;i<=14;i++){ctx.strokeStyle=`rgba(70,110,255,${.12-Math.abs(i)*.006})`;ctx.beginPath();ctx.moveTo(cx+i*18,hz);ctx.lineTo(cx+i*140,H+40);ctx.stroke()}
  const off=(t*30)%40;
  for(let k=0;k<12;k++){const y=hz+Math.pow((k*40+off)/480,2)*(H-hz+60);if(y>H)break;ctx.strokeStyle=`rgba(70,110,255,${.04+k*.012})`;ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke()}
+ /* code being typed behind the globe */
+ if(!still)typeCode(Math.min(.05,(now-last)/1000));
+ drawCode(cx,cy,R,narrow);
  /* circuit traces */
  ctx.strokeStyle='rgba(70,110,255,.22)';ctx.fillStyle='rgba(70,110,255,.5)';
  traces.forEach(r=>{const x=r.x*W,y=r.y*H;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+r.len*W,y);ctx.lineTo(x+r.len*W+r.up*H,y-r.up*H);ctx.stroke();ctx.beginPath();ctx.arc(x,y,2.5,0,7);ctx.fill()});
