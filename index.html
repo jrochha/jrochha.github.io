@@ -620,6 +620,12 @@ size();requestAnimationFrame(frame);
 
 /* Chave pública do Web3Forms: as mensagens chegam no e-mail cadastrado lá, sem mostrar o endereço no site */
 const KEY='7e2ae985-266e-422b-b67e-c290cf08b0ee';
+/* número montado em partes para não aparecer escrito na página */
+const waNum=()=>['55','43','9913','51497'].join('');
+const waBtn=()=>{const q=Q[st.k],txt=`Olá, Thiago! Aqui é ${st.nome}.\nAssunto: ${q.assunto}\n\n${st.msg}\n\n(Pelo seu portfólio)`;
+ const a=document.createElement('a');a.className='go w';a.textContent='Falar pelo WhatsApp';a.target='_blank';a.rel='noopener';a.href='#';
+ a.addEventListener('click',e=>{e.preventDefault();window.open(`https://wa.me/${waNum()}?text=${encodeURIComponent(txt)}`,'_blank','noopener')});
+ a.addEventListener('auxclick',e=>e.preventDefault());QS.appendChild(a)};
 const Q={
  "Quero o Assiduus na minha escola":{r:"Que bom! O Assiduus está em fase piloto e ajuda a escola a acompanhar faltas e fazer busca ativa.",ask:"Qual é a escola, a cidade e mais ou menos quantos alunos ela tem?",ph:"Ex.: Colégio X, Londrina, 300 alunos",assunto:"Assiduus na minha escola"},
  "Palestra ou formação":{r:"Faço formações sobre IA generativa na educação, inclusão e uso de tecnologia na gestão escolar.",ask:"Me conta a data, o público e o formato (presencial ou online).",ph:"Ex.: março, 40 professores, presencial",assunto:"Palestra ou formação"},
@@ -635,14 +641,14 @@ const bot=(t,cb)=>{const d=add('','a typing');d.innerHTML='<i></i><i></i><i></i>
 const ask=(ph)=>{F.hidden=false;IN.value='';IN.placeholder=ph;IN.focus({preventScroll:true})};
 const send=async()=>{
  const q=Q[st.k];
- if(!KEY){bot('O envio pelo site está em manutenção. Enquanto isso, me chama pelo LinkedIn, no link ao lado.');return}
+ if(!KEY){bot('O envio pelo site está em manutenção. Fale direto com o Thiago pelo WhatsApp:',waBtn);return}
  const d=add('','a typing');d.innerHTML='<i></i><i></i><i></i>';
  try{
   const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:KEY,subject:'Portfólio: '+q.assunto+' – '+st.nome,from_name:'Portfólio jrochha.github.io',name:st.nome,contato:st.ct,assunto:q.assunto,message:st.msg})});
   const j=await r.json();d.remove();
-  if(j.success){bot(`Pronto, ${st.nome}! Sua mensagem chegou para o Thiago. Ele vai te responder em ${st.ct}.`)}
+  if(j.success){bot(`Pronto, ${st.nome}! Sua mensagem chegou para o Thiago. Ele vai te responder em ${st.ct}. Se preferir, também pode falar com ele agora pelo WhatsApp:`,waBtn)}
   else throw 0;
- }catch(e){d.remove();bot('Não consegui enviar agora. Tente de novo em alguns minutos ou me chame pelo LinkedIn, no link ao lado.',()=>{const b=document.createElement('button');b.type='button';b.textContent='Tentar de novo';b.onclick=()=>{QS.innerHTML='';send()};QS.appendChild(b)})}
+ }catch(e){d.remove();bot('Não consegui enviar agora. Tente de novo ou fale direto com o Thiago pelo WhatsApp:',()=>{const b=document.createElement('button');b.type='button';b.textContent='Tentar de novo';b.onclick=()=>{QS.innerHTML='';send()};QS.appendChild(b);waBtn()})}
 };
 F.addEventListener('submit',e=>{e.preventDefault();const v=IN.value.trim();if(!v)return;add(v,'u');F.hidden=true;
  const q=Q[st.k];
