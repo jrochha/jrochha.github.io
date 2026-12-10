@@ -393,12 +393,10 @@ nav .btn{min-height:42px;padding:0 18px}
   <p class="intro">Quer levar um sistema para a sua escola, convidar para uma formação ou trocar ideias sobre IA na educação? Me chama.</p>
   <div class="ct">
    <div>
-    <p class="hey">Prefere algo rápido? Escolhe uma pergunta no chat, ou me escreve direto:</p>
-    <div class="mail"><code id="em">tjd.rocha@gmail.com</code><button class="btn b2" id="cp" type="button">Copiar</button></div>
+    <p class="hey">O jeito mais rápido de falar comigo é pelo chat ao lado: escolha o assunto, deixe sua mensagem e eu respondo pelo contato que você informar. Também estou nestes canais:</p>
     <div class="links">
      <a href="https://www.linkedin.com/in/thiago-rocha-14a917125"><b>LinkedIn</b><small>thiago-rocha-14a917125</small></a>
      <a href="https://github.com/jrochha"><b>GitHub</b><small>github.com/jrochha</small></a>
-     <a href="https://wa.me/5543991351497"><b>WhatsApp</b><small>(43) 99135-1497</small></a>
      <a href="http://lattes.cnpq.br/9830081574736669"><b>Lattes</b><small>9830081574736669</small></a>
      <a href="https://orcid.org/0009-0000-7434-5763"><b>ORCID</b><small>0009-0000-7434-5763</small></a>
      <a href="mailto:thiagorocha@alunos.utfpr.edu.br"><b>E-mail acadêmico</b><small>thiagorocha@alunos.utfpr.edu.br</small></a>
@@ -555,11 +553,12 @@ const frame=now=>{
 const ro=new ResizeObserver(()=>{size();if(still)frame(0)});ro.observe(fx);
 size();requestAnimationFrame(frame);
 
-const WA='5543991351497',EM='tjd.rocha@gmail.com',EMA='thiagorocha@alunos.utfpr.edu.br';
+/* Chave pública do Web3Forms: as mensagens chegam no e-mail cadastrado lá, sem mostrar o endereço no site */
+const KEY='';
 const Q={
  "Quero o Assiduus na minha escola":{r:"Que bom! O Assiduus está em fase piloto e ajuda a escola a acompanhar faltas e fazer busca ativa.",ask:"Qual é a escola, a cidade e mais ou menos quantos alunos ela tem?",ph:"Ex.: Colégio X, Londrina, 300 alunos",assunto:"Assiduus na minha escola"},
  "Palestra ou formação":{r:"Faço formações sobre IA generativa na educação, inclusão e uso de tecnologia na gestão escolar.",ask:"Me conta a data, o público e o formato (presencial ou online).",ph:"Ex.: março, 40 professores, presencial",assunto:"Palestra ou formação"},
- "Parceria em pesquisa":{r:"Pesquiso IA e educação inclusiva no PPGECT da UTFPR.",ask:"Qual é a sua instituição e a ideia de parceria?",ph:"Ex.: UEL, projeto sobre IA na formação docente",assunto:"Parceria em pesquisa",email:EMA},
+ "Parceria em pesquisa":{r:"Pesquiso IA e educação inclusiva no PPGECT da UTFPR.",ask:"Qual é a sua instituição e a ideia de parceria?",ph:"Ex.: UEL, projeto sobre IA na formação docente",assunto:"Parceria em pesquisa"},
  "Desenvolvimento de sistema":{r:"Desenvolvo sistemas web para escolas e instituições, com Firebase e Netlify.",ask:"O que você precisa que o sistema faça?",ph:"Ex.: controle de empréstimo de livros",assunto:"Desenvolvimento de sistema"},
  "Outro assunto":{r:"Claro, fica à vontade.",ask:"Sobre o que você quer conversar?",ph:"Escreva sua mensagem",assunto:"Contato pelo portfólio"}
 };
@@ -569,27 +568,28 @@ const scroll=()=>{M.scrollTop=M.scrollHeight};
 const add=(t,c)=>{const d=document.createElement('div');d.className='m '+c;d.textContent=t;M.appendChild(d);scroll();return d};
 const bot=(t,cb)=>{const d=add('','a typing');d.innerHTML='<i></i><i></i><i></i>';setTimeout(()=>{d.classList.remove('typing');d.textContent=t;scroll();cb&&cb()},650)};
 const ask=(ph)=>{F.hidden=false;IN.value='';IN.placeholder=ph;IN.focus({preventScroll:true})};
-const send=()=>{
- const q=Q[st.k],txt=`Olá, Thiago! Aqui é ${st.nome}.\nAssunto: ${q.assunto}\n\n${st.msg}\n\n(Enviado pelo seu portfólio)`;
- const wa=`https://wa.me/${WA}?text=${encodeURIComponent(txt)}`,to=q.email||EM;
- const ml=`mailto:${to}?subject=${encodeURIComponent(q.assunto+' – '+st.nome)}&body=${encodeURIComponent(txt)}`;
- QS.innerHTML='';
- const mk=(h,l,c)=>{const x=document.createElement('a');x.href=h;x.textContent=l;x.className='go '+c;x.target='_blank';x.rel='noopener';QS.appendChild(x)};
- mk(wa,'Enviar pelo WhatsApp','w');mk(ml,'Enviar por e-mail','e');
- const n=document.createElement('p');n.className='cnote';n.textContent='Se o e-mail não abrir, escreva para '+to;QS.appendChild(n);
+const send=async()=>{
+ const q=Q[st.k];
+ if(!KEY){bot('O envio pelo site está em manutenção. Enquanto isso, me chama pelo LinkedIn, no link ao lado.');return}
+ const d=add('','a typing');d.innerHTML='<i></i><i></i><i></i>';
+ try{
+  const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:KEY,subject:'Portfólio: '+q.assunto+' – '+st.nome,from_name:'Portfólio jrochha.github.io',name:st.nome,contato:st.ct,assunto:q.assunto,message:st.msg})});
+  const j=await r.json();d.remove();
+  if(j.success){bot(`Pronto, ${st.nome}! Sua mensagem chegou para o Thiago. Ele vai te responder em ${st.ct}.`)}
+  else throw 0;
+ }catch(e){d.remove();bot('Não consegui enviar agora. Tente de novo em alguns minutos ou me chame pelo LinkedIn, no link ao lado.',()=>{const b=document.createElement('button');b.type='button';b.textContent='Tentar de novo';b.onclick=()=>{QS.innerHTML='';send()};QS.appendChild(b)})}
 };
 F.addEventListener('submit',e=>{e.preventDefault();const v=IN.value.trim();if(!v)return;add(v,'u');F.hidden=true;
  const q=Q[st.k];
  if(st.step==='nome'){st.nome=v;st.step='msg';bot(`Prazer, ${v}! ${q.ask}`,()=>ask(q.ph))}
- else if(st.step==='msg'){st.msg=v;st.step='fim';bot('Perfeito, anotei tudo. Por onde você prefere mandar? A mensagem já vai pronta, é só enviar.',send)}
+ else if(st.step==='msg'){st.msg=v;st.step='ct';bot('Anotado! Por onde o Thiago pode te responder? Deixe seu e-mail ou WhatsApp.',()=>ask('Seu e-mail ou WhatsApp com DDD'))}
+ else if(st.step==='ct'){st.ct=v;st.step='fim';send()}
 });
 const start=()=>{M.innerHTML='';QS.innerHTML='';F.hidden=true;st={};
  add('Oi! Sou o assistente do Thiago. Sobre o que você quer conversar?','a');
  Object.keys(Q).forEach(k=>{const b=document.createElement('button');b.type='button';b.textContent=k;b.onclick=()=>{st={k,step:'nome'};QS.innerHTML='';add(k,'u');bot(Q[k].r,()=>bot('Antes, qual é o seu nome?',()=>ask('Seu nome')))};QS.appendChild(b)})};
 start();document.getElementById('rs').onclick=start;
 
-const cp=document.getElementById('cp');
-cp.onclick=async()=>{try{await navigator.clipboard.writeText('tjd.rocha@gmail.com');cp.textContent='Copiado!'}catch(e){cp.textContent='Selecione o e-mail'}setTimeout(()=>cp.textContent='Copiar',2200)};
 
 const clk=document.getElementById('clk');
 const tick=()=>{clk.textContent=new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Sao_Paulo',hour:'2-digit',minute:'2-digit',second:'2-digit'}).format(new Date())};
